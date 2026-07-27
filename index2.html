@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Roshu ❤️</title>
+
+<style>
+/* Part 2 CSS will be added here */
+  * {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+
+h1 {
+  font-size: 45px;
+  text-shadow: 0 0 15px white;
+}
+
+
+h2 {
+  font-size: 30px;
+}
+
+
+button {
+  background: white;
+  color: #ff4d6d;
+  border: none;
+  padding: 15px 30px;
+  margin: 15px;
+  border-radius: 30px;
+  font-size: 17px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+
+button:active {
+  transform: scale(0.95);
+}
+
+
+
+/* Loading Screen */
+
+#loader {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+
+.loading-heart {
+  font-size: 60px;
+  animation: beat 1s infinite;
+}
+
+
+
+/* Main Card */
+
+#letterSection {
+  display: none;
+  background: rgba(255,255,255,0.2);
+  padding: 25px;
+  border-radius: 25px;
+  backdrop-filter: blur(10px);
+}
+
+
+
+#letterText {
+  font-size: 18px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+
+
+/* Dates */
+
+.dates {
+  margin-top: 25px;
+  background: rgba(255,255,255,0.15);
+  padding: 15px;
+  border-radius: 20px;
+}
+
+
+
+/* Gallery */
+
+.gallery {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+
+.gallery img {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  background: white;
+  padding: 8px;
+  border-radius: 10px;
+  animation: float 3s infinite;
+}
+
+
+
+/* Final Surprise */
+
+#final {
+  display: none;
+  margin-top: 30px;
+  padding: 20px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 25px;
+}
+
+
+#secret {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 20px;
+}
+
+
+
+/* Floating Hearts */
+
+.hearts-bg {
+  position: fixed;
+  top: 10px;
+  width: 100%;
+  font-size: 25px;
+  animation: move 5s infinite;
+  pointer-events: none;
+}
+
+
+
+/* Heart Trail */
+
+.heart {
+  position: fixed;
+  font-size: 25px;
+  pointer-events: none;
+  animation: heartFloat 1.5s forwards;
+}
+
+
+
+/* Animations */
+
+
+@keyframes beat {
+
+50% {
+transform: scale(1.3);
+}
+
+}
+
+
+@keyframes float {
+
+50% {
+transform: translateY(-10px);
+}
+
+}
+
+
+@keyframes move {
+
+50% {
+transform: translateY(30px);
+}
+
+}
+
+
+@keyframes heartFloat {
+
+100% {
+opacity: 0;
+transform: translateY(-100px) scale(1.8);
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+
+<!-- Loading Screen -->
+
+<div id="loader">
+
+  <h1>Made with love ❤️</h1>
+  <p>For Roshu 💗</p>
+
+  <div class="loading-heart">
+    💖
+  </div>
+
+</div>
+
+
+
+<!-- Floating Hearts -->
+
+<div class="hearts-bg">
+❤️ 💕 💗 💖 ❤️
+</div>
+
+
+
+<div class="container">
+
+
+<!-- Opening Screen -->
+
+<section id="home">
+
+<h1>For My Roshu ❤️</h1>
+
+<p>
+A little surprise from your Kunjii 💕
+</p>
+
+
+<button onclick="openLetter()">
+Open My Heart 💌
+</button>
+
+
+</section>
+
+
+
+
+<!-- Main Content -->
+
+<section id="letterSection">
+
+
+<h2>My Love Letter 💖</h2>
+
+
+<p id="letterText"></p>
+
+
+
+
+<div class="dates">
+
+<h3>Our Special Moments 📅</h3>
+
+<p>🌹 First Met: 12 November</p>
+
+<p>💍 Anniversary: 23 March</p>
+
+<p>🎂 Birthday: 26 May</p>
+
+
+</div>
+
+
+
+
+
+<h2><</h2>My World ☺️🥰❤️💘📸</h2>
+
+
+<div class="gallery">
+
+<img src="https://i.ibb.co/n8sLZ19c/D6550-F97-6-C40-4578-B81-E-C2-BF5-EC20090.jpg">
+
+<img src="https://i.ibb.co/MkYrhcvN/CE19-A189-5-DC9-4-CCC-A779-72-B968-A98-B4-C.jpg">
+
+<img src="https://i.ibb.co/CKZjXTqC/IMG-20260320-181442-463.jpg">
+
+
+</div>
+
+
+
+
+
+<audio id="music" loop>
+
+<source src="https://www.image2url.com/r2/default/audio/1785133577118-9145f313-9c24-4b72-9072-f4d9335c853b.mp3" type="audio/mp3">
+
+</audio>
+
+
+
+
+
+<button onclick="showSurprise()">
+
+🎁 Final Surprise
+
+</button>
+
+
+
+
+<div id="final">
+
+
+<h1>
+I Love you so muchhh Roshu ❤️
+</h1>
+
+
+<p>
+
+You are my favourite person,
+my biggest happiness,
+and my most beautiful memory. 💗
+
+<br><br>
+
+Forever yours,
+
+<br>
+
+Kunjii ❤️
+
+</p>
+
+
+
+
+<button onclick="openSecret()">
+
+💌 Open When You Miss Me
+
+</button>
+
+
+
+
+<div id="secret">
+
+<h2>For You, Roshu ❤️</h2>
+
+
+<p>
+
+If you miss me, remember that someone is always thinking about you. 💕
+
+<br><br>
+
+Keep smiling because your smile is my favourite thing.☺️🥰🥰
+
+<br><br>
+
+— Your Kunjii ❤️
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+</section>
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+// Loading screen
+
+window.onload = function(){
+
+  setTimeout(function(){
+
+    document.getElementById("loader").style.display = "none";
+
+  },3000);
+
+};
+
+
+
+
+// Love letter typing effect
+
+function openLetter(){
+
+  document.getElementById("home").style.display = "none";
+
+  document.getElementById("letterSection").style.display = "block";
+
+
+  let music = document.getElementById("music");
+
+  music.play().catch(function(){});
+
+
+  let message =
+  "My Roshu ❤️\n\n" +
+  "From the day you came into my life, everything started feeling more beautiful. " +
+  "You became the reason behind my smiles, my happiness, and so many of my favourite memories. 💗\n\n" +
+  "I love the little moments we share, our conversations, our laughs, and every memory that makes me smile. ✨\n\n" +
+  "Thank you for being a special part of my life, for understanding me, and for filling my days with happiness. ❤️\n\n" +
+  "I hope we always keep making beautiful memories together. 💕\n\n" +
+  "Forever yours,\nKunjii ❤️";
+
+
+  let i = 0;
+
+  function typing(){
+
+    if(i < message.length){
+
+      document.getElementById("letterText").innerHTML += message.charAt(i);
+
+      i++;
+
+      setTimeout(typing,40);
+
+    }
+
+  }
+
+  typing();
+
+}
+
+
+
+
+// Final surprise
+
+function showSurprise(){
+
+  document.getElementById("final").style.display = "block";
+
+}
+
+
+
+
+// Secret message
+
+function openSecret(){
+
+  document.getElementById("secret").style.display = "block";
+
+}
+
+
+
+
+
+// Heart touch effect
+
+document.addEventListener("click", function(e){
+
+  let heart = document.createElement("div");
+
+  heart.className = "heart";
+
+  heart.innerHTML = "❤️";
+
+  heart.style.left = e.clientX + "px";
+
+  heart.style.top = e.clientY + "px";
+
+
+  document.body.appendChild(heart);
+
+
+  setTimeout(function(){
+
+    heart.remove();
+
+  },1500);
+
+
+});
+
+
+
+
+// Love counter
+
+let startDate = new Date("2023-03-23");
+
+let today = new Date();
+
+let difference = today - startDate;
+
+let days = Math.floor(difference / (1000*60*60*24));
+
+console.log("Together for " + days + " days ❤️");
+
+
+</script>
+
+
+
+</body>
+</html>
